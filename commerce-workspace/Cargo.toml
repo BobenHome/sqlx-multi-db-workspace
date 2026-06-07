@@ -1,0 +1,23 @@
+[workspace]
+members = [
+    "apps/commerce-api",
+    "crates/order-store",
+    "crates/user-store",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.94"
+
+[workspace.dependencies]
+anyhow = "1"
+db-config = { path = "../shared/db-config" }
+sqlx = { version = "0.9.0", default-features = false, features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "macros",
+    "migrate",
+    "sqlx-toml",
+] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

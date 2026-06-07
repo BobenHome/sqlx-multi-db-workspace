@@ -1,0 +1,15 @@
+[package]
+name = "audit-worker"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "audit-worker"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+audit-store = { path = "../../crates/audit-store" }
+db-config.workspace = true
+tokio.workspace = true

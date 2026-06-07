@@ -1,0 +1,16 @@
+[package]
+name = "commerce-api"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "commerce-api"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+db-config.workspace = true
+order-store = { path = "../../crates/order-store" }
+tokio.workspace = true
+user-store = { path = "../../crates/user-store" }

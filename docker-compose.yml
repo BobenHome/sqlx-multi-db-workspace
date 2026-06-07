@@ -1,0 +1,31 @@
+services:
+  postgres-users:
+    image: postgres:16
+    container_name: sqlx090-postgres-users
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: commerce_users
+    ports:
+      - "54329:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d commerce_users"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mysql-orders:
+    image: mysql:8.4
+    container_name: sqlx090-mysql-orders
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: commerce_orders
+      MYSQL_USER: orders
+      MYSQL_PASSWORD: orders
+    ports:
+      - "33069:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uorders", "-porders"]
+      interval: 5s
+      timeout: 3s
+      retries: 30

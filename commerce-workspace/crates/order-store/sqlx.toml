@@ -1,0 +1,11 @@
+[common]
+database-url-var = "COMMERCE_ORDERS_DATABASE_URL"
+
+[macros.preferred-crates]
+date-time = "chrono"
+numeric = "bigdecimal"
+
+[migrate]
+table-name = "_sqlx_order_store_migrations"
+migrations-dir = "migrations"
+ignored-chars = ["\r"]

@@ -1,0 +1,11 @@
+[common]
+database-url-var = "AUDIT_DATABASE_URL"
+
+[macros.preferred-crates]
+date-time = "chrono"
+numeric = "bigdecimal"
+
+[migrate]
+table-name = "_sqlx_audit_store_migrations"
+migrations-dir = "migrations"
+ignored-chars = ["\r"]
